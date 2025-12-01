@@ -1,5 +1,6 @@
 #ifndef HAND_H
 #define HAND_H
+#include <bitset>
 #include <unordered_set>
 #include <vector>
 
@@ -54,6 +55,8 @@ class Hand {
     void advanceStreet();
     void advancePlayer();
     bool isBettingRoundComplete() const;
+    // std::bitset<52> getBinary(HoleCards& hc) const;
+    std::bitset<52> getBoardBitset() const;
     std::string getBoard() const;
 };
 

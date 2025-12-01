@@ -5,7 +5,7 @@
 
 class Card {
    public:
-    enum class Suit { Hearts, Spades, Diamonds, Clubs };
+    enum class Suit { Spades, Hearts, Diamonds, Clubs };
 
     enum class Rank {
         Two = 2,

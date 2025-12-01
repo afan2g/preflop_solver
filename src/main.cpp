@@ -2,6 +2,7 @@
 #include <map>
 #include <vector>
 
+#include "Deck.hpp"
 #include "Hand.hpp"
 #include "Player.hpp"
 
@@ -30,51 +31,116 @@ int main() {
         {Hand::ActionType::Raise, "Raise"},
     };
 
-    std::vector<Player*> seats = {&p1, &p2, &p3, &p4, &p5, &p6};
-    int handId = 1;
-    int smallBlind = 5;
-    int bigBlind = 10;
-    Hand hand(seats, handId, smallBlind, bigBlind);
+    std::map<Card::Rank, std::string> rMap = {
+        {Card::Rank::Two, "2"},   {Card::Rank::Three, "3"},
+        {Card::Rank::Four, "4"},  {Card::Rank::Five, "5"},
+        {Card::Rank::Six, "6"},   {Card::Rank::Seven, "7"},
+        {Card::Rank::Eight, "8"}, {Card::Rank::Nine, "9"},
+        {Card::Rank::Ten, "T"},   {Card::Rank::Jack, "J"},
+        {Card::Rank::Queen, "Q"}, {Card::Rank::King, "K"},
+        {Card::Rank::Ace, "A"},
+    };
 
-    hand.postBlinds();
+    std::map<Card::Suit, std::string> suitMap = {{Card::Suit::Spades, "s"},
+                                                 {Card::Suit::Hearts, "h"},
+                                                 {Card::Suit::Diamonds, "d"},
+                                                 {Card::Suit::Clubs, "c"}};
+    // std::vector<Player*> seats = {&p1, &p2, &p3, &p4, &p5, &p6};
+    // int handId = 1;
+    // int smallBlind = 5;
+    // int bigBlind = 10;
+    // Hand hand(seats, handId, smallBlind, bigBlind);
 
-    std::cout << "Pot after blinds: " << hand.getPotSize() << "\n";
+    Deck deck;
+    Board board;
+    deck.reset();
+    deck.shuffle();
+    board.addCard(deck.dealCard());
+    board.addCard(deck.dealCard());
+    board.addCard(deck.dealCard());
+    board.addCard(deck.dealCard());
+    board.addCard(deck.dealCard());
+    for (const auto& c : board.getBoard()) {
+        std::cout << rMap[c.getRank()] << suitMap[c.getSuit()] << " ";
+    }
+    std::cout << "\n";
 
-    using AT = Hand::ActionType;
+    std::bitset<52> res(0);
+    for (const auto& c : board.getBoard()) {
+        int a = static_cast<int>(c.getSuit());
+        int b = static_cast<int>(c.getRank()) - 1;
+        int pos = 52 - (a * 13 + b);
+        std::cout << rMap[c.getRank()] << ": " << b << ", ";
+        std::cout << suitMap[c.getSuit()] << ": " << a << ", Position: " << pos
+                  << "\n";
+        res.set(pos);
+    }
+    std::cout << "|<--Spades-->|<--Hearts--->|<--Diamond-->|<---Clubs--->|"
+              << "\n";
+    std::cout << "23456789TJQKA|23456789TJQKA|23456789TJQKA|23456789TJQKA|"
+              << "\n";
 
-    std::cout << "\n--- Preflop ---\n";
+    std::string resString = res.to_string();
+    // std::string pString = "";
+    for (int i = 0; i < 4; ++i) {
+        std::cout << resString.substr(i * 13, 13) << "|";
+    }
+    std::cout << "\n";
 
-    // UTG folds
-    std::cout << "UTG folds\n";
-    hand.takeAction(AT::Fold, 0);
+    // std::cout << "Pot after blinds: " << hand.getPotSize() << "\n";
 
-    // HJ calls 10
-    std::cout << "HJ calls " << bigBlind << "\n";
-    hand.takeAction(AT::Call, 0);  // amount is ignored for Call in your logic
+    // using AT = Hand::ActionType;
 
-    // CO raises to 30
-    std::cout << "CO raises to 30\n";
-    hand.takeAction(AT::Raise, 30);
+    // std::cout << "\n--- Preflop ---\n";
 
-    // BTN folds
-    std::cout << "BTN folds\n";
-    hand.takeAction(AT::Fold, 0);
+    // // UTG folds
+    // std::cout << "UTG folds\n";
+    // hand.takeAction(AT::Fold, 0);
 
-    // SB calls (20 more)
-    std::cout << "SB calls\n";
-    hand.takeAction(AT::Call, 0);
+    // // HJ calls 10
+    // std::cout << "HJ calls " << bigBlind << "\n";
+    // hand.takeAction(AT::Call, 0);  // amount is ignored for Call in your
+    // logic
 
-    // BB calls (20 more)
-    std::cout << "BB calls\n";
-    hand.takeAction(AT::Call, 0);
+    // // CO raises to 30
+    // std::cout << "CO raises to 30\n";
+    // hand.takeAction(AT::Raise, 30);
 
-    std::cout << "HJ calls remaining 20\n";
-    hand.takeAction(AT::Call, 0);
+    // // BTN folds
+    // std::cout << "BTN folds\n";
+    // hand.takeAction(AT::Fold, 0);
 
-    std::cout << "Pot after preflop: " << hand.getPotSize() << "\n";
+    // // SB calls (20 more)
+    // std::cout << "SB calls\n";
+    // hand.takeAction(AT::Call, 0);
 
-    std::cout << "Flop: " << hand.getBoard() << "\n";
+    // // BB calls (20 more)
+    // std::cout << "BB calls\n";
+    // hand.takeAction(AT::Call, 0);
 
-    std::cout << "\nTest run complete.\n";
+    // std::cout << "HJ calls remaining 20\n";
+    // hand.takeAction(AT::Call, 0);
+
+    // std::cout << "Pot after preflop: " << hand.getPotSize() << "\n";
+
+    // std::cout << "Flop: " << hand.getBoard() << "\n";
+
+    // std::cout << "\nTest run complete.\n";
     return 0;
 }
+
+/*
+
+8s 8d 9s 7d 2d
+8: 8, s: 0, Position: 8
+8: 8, d: 2, Position: 34
+9: 9, s: 0, Position: 9
+7: 7, d: 2, Position: 33
+2: 2, d: 2, Position: 28
+|<--Spades-->|<--Hearts--->|<--Diamond-->|<---Clubs--->|
+23456789TJQKA|23456789TJQKA|23456789TJQKA|23456789TJQKA|
+0000000000000|0000110000100|0000000000000|0001100000000|
+
+
+
+*/

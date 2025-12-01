@@ -1,8 +1,8 @@
 #include "Hand.hpp"
 
 #include <iostream>
-#include <map>
 #include <string>
+#include <unordered_map>
 
 Hand::Hand(const std::vector<Player*>& li, int handId, int smallBlind,
            int bigBlind)
@@ -194,3 +194,22 @@ std::string Hand::getBoard() const {
     }
     return res;
 }
+
+/*
+|<--Spades-->|<--Hearts--->|<--Diamond-->|<---Clubs--->|
+23456789TJQKA|23456789TJQKA|23456789TJQKA|23456789TJQKA|
+
+*/
+
+std::bitset<52> Hand::getBoardBitset() const {
+    std::bitset<52> res(0);
+    for (const auto& c : board.getBoard()) {
+        int a = static_cast<int>(c.getSuit());
+        int b = static_cast<int>(c.getRank()) - 1;
+        int pos = 52 - (a * 13 + b);
+        res.set(pos);
+    }
+    return res;
+}
+
+std::bitset<52> Hand::get
