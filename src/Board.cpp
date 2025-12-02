@@ -23,3 +23,23 @@ void Board::addCard(const Card& card) {
     }
     board.push_back(card);
 }
+
+std::vector<std::string> Board::toStringList() const {
+    std::vector<std::string> res;
+    for(const auto& c : board) {
+        res.push_back(c.to_string());
+    }
+    return res;
+}
+
+std::string Board::toString() const {
+    std::string res;
+    for(const auto& c : board) {
+        res += c.to_string();
+        res += " ";
+    }
+    if (!res.empty()) {
+        res.pop_back(); // remove trailing space
+    }
+    return res;
+}

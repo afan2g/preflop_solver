@@ -55,8 +55,6 @@ class Hand {
     void advanceStreet();
     void advancePlayer();
     bool isBettingRoundComplete() const;
-    // std::bitset<52> getBinary(HoleCards& hc) const;
-    std::bitset<52> getBoardBitset() const;
     std::string getBoard() const;
 };
 

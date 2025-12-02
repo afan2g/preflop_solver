@@ -13,5 +13,7 @@ class Board {
     BoardState getBoardState() const;
     const std::vector<Card>& getBoard() const { return board; }
     void addCard(const Card& card);
+    std::vector<std::string> toStringList() const;
+    std::string toString() const;
 };
 #endif

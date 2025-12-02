@@ -1,7 +1,7 @@
 #include <iostream>
 #include <map>
 #include <vector>
-
+#include <phevaluator/phevaluator.h>
 #include "Deck.hpp"
 #include "Hand.hpp"
 #include "Player.hpp"
@@ -60,32 +60,21 @@ int main() {
     board.addCard(deck.dealCard());
     board.addCard(deck.dealCard());
     board.addCard(deck.dealCard());
-    for (const auto& c : board.getBoard()) {
-        std::cout << rMap[c.getRank()] << suitMap[c.getSuit()] << " ";
-    }
-    std::cout << "\n";
+    
+    std::cout << "board: " << board.toString() << "\n";
+    Card c1 = deck.dealCard();
+    Card c2 = deck.dealCard();
+    Card c3 = deck.dealCard();
+    Card c4 = deck.dealCard();
+    std::cout << "Hand 1: " << c1.to_string() << " " << c2.to_string() << "\n";
+    std::cout << "Hand 1: " << c3.to_string() << " " << c4.to_string() << "\n";
+    std::vector<std::string> b = board.toStringList();
+    phevaluator::Rank r1 = phevaluator::EvaluateCards(b[0], b[1], b[2], b[3], b[4], c1.to_string(), c2.to_string());
+    phevaluator::Rank r2 = phevaluator::EvaluateCards(b[0], b[1], b[2], b[3], b[4], c3.to_string(), c4.to_string());
 
-    std::bitset<52> res(0);
-    for (const auto& c : board.getBoard()) {
-        int a = static_cast<int>(c.getSuit());
-        int b = static_cast<int>(c.getRank()) - 1;
-        int pos = 52 - (a * 13 + b);
-        std::cout << rMap[c.getRank()] << ": " << b << ", ";
-        std::cout << suitMap[c.getSuit()] << ": " << a << ", Position: " << pos
-                  << "\n";
-        res.set(pos);
-    }
-    std::cout << "|<--Spades-->|<--Hearts--->|<--Diamond-->|<---Clubs--->|"
-              << "\n";
-    std::cout << "23456789TJQKA|23456789TJQKA|23456789TJQKA|23456789TJQKA|"
-              << "\n";
+    std::cout << "Hand 1 rank: " << r1.value() << ", " << r1.describeRank() << ", " << r1.describeCategory() << ", " << r1.describeSampleHand() << "\n";
+    std::cout << "Hand 2 rank: " << r2.value() << ", " << r2.describeRank() << ", " << r2.describeCategory() << ", " << r2.describeSampleHand() << "\n";
 
-    std::string resString = res.to_string();
-    // std::string pString = "";
-    for (int i = 0; i < 4; ++i) {
-        std::cout << resString.substr(i * 13, 13) << "|";
-    }
-    std::cout << "\n";
 
     // std::cout << "Pot after blinds: " << hand.getPotSize() << "\n";
 
